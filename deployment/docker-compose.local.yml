@@ -1,0 +1,66 @@
+# Local-changes setup.
+# Uses the development code on the local disc.
+#
+# Start the desired services with::
+#
+#   docker-compose up service1 service2
+#
+# Daemonize with the `-d` flag.
+#
+version: '3.4'
+
+x-defaults: &defaults
+  restart: "no"
+  volumes:
+    - ./state:/state
+    - ~/.ethereum/keystore:/keystore
+    - ../:/services  # use development code
+
+services:
+  pfs-ropsten:
+    << : *defaults
+    ports:
+      - 6001:6000
+
+  pfs-rinkeby:
+    << : *defaults
+    ports:
+      - 6002:6000
+
+  pfs-goerli:
+    <<: *defaults
+    ports:
+      - 6004:6000
+
+  pfs-ropsten-with-fee:
+    << : *defaults
+    ports:
+      - 6005:6000
+
+  pfs-rinkeby-with-fee:
+    << : *defaults
+    ports:
+      - 6006:6000
+
+  pfs-goerli-with-fee:
+    <<: *defaults
+    ports:
+      - 6008:6000
+
+  ms-ropsten:
+    << : *defaults
+
+  ms-rinkeby:
+    << : *defaults
+
+  ms-goerli:
+    <<: *defaults
+
+  msrc-ropsten:
+    << : *defaults
+
+  msrc-rinkeby:
+    << : *defaults
+
+  msrc-goerli:
+    <<: *defaults

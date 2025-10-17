@@ -1,0 +1,12 @@
+Dockerfile*
+docker-compose*
+.dockerignore
+.git
+.gitignore
+.mypy_cache
+.pytest_cache
+.vscode
+.idea
+venv
+docs
+tests

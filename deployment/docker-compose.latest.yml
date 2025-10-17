@@ -1,0 +1,73 @@
+# Development Setup.
+# Uses the latest commit of the `master` branch to run each service.
+# Start individual services using the following command::
+#
+#   docker-compose up <service_1> <service_2> [..]
+#
+# Add the `-d` flag to daemonize the container.
+#
+# Updating the images is as easy as this:
+#
+#   docker-compose pull && docker-compose restart
+#
+# ..Note::
+#
+#   The above commands assume you're already in the directory where
+#   where this docker-compose file is located.
+version: '3.4'
+
+x-defaults: &defaults
+  image: raidennetwork/raiden-services:latest
+
+services:
+  pfs-ropsten:
+    << : *defaults
+
+  pfs-rinkeby:
+    << : *defaults
+
+  pfs-goerli:
+    <<: *defaults
+
+  pfs-ropsten-with-fee:
+    << : *defaults
+
+  pfs-rinkeby-with-fee:
+    << : *defaults
+
+  pfs-goerli-with-fee:
+    <<: *defaults
+
+  ms-ropsten:
+    << : *defaults
+
+  ms-rinkeby:
+    << : *defaults
+
+  ms-goerli:
+    <<: *defaults
+
+  ms-goerli-backup:
+    <<: *defaults
+
+  msrc-ropsten:
+    << : *defaults
+
+  msrc-rinkeby:
+    << : *defaults
+
+  msrc-goerli:
+    <<: *defaults
+
+  msrc-goerli-backup:
+    <<: *defaults
+
+  registration-goerli:
+    <<: *defaults
+
+  registration-goerli-backup:
+    <<: *defaults
+
+  builder:
+    environment:
+      - HOSTNAME=services-dev
