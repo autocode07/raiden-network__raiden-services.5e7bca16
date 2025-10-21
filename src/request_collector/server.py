@@ -74,28 +74,6 @@ class RequestCollector(gevent.Greenlet):
         assert request_monitoring.non_closing_signature is not None
         assert request_monitoring.reward_proof_signature is not None
 
-        # Convert Raiden's RequestMonitoring object to a MonitorRequest
-        try:
-            monitor_request = MonitorRequest(
-                channel_identifier=request_monitoring.balance_proof.channel_identifier,
-                token_network_address=TokenNetworkAddress(
-                    request_monitoring.balance_proof.token_network_address
-                ),
-                chain_id=request_monitoring.balance_proof.chain_id,
-                balance_hash=encode_hex(request_monitoring.balance_proof.balance_hash),
-                nonce=request_monitoring.balance_proof.nonce,
-                additional_hash=encode_hex(request_monitoring.balance_proof.additional_hash),
-                closing_signature=request_monitoring.balance_proof.signature,
-                non_closing_signature=request_monitoring.non_closing_signature,
-                reward_amount=request_monitoring.reward_amount,
-                non_closing_participant=request_monitoring.non_closing_participant,
-                reward_proof_signature=request_monitoring.signature,
-                msc_address=request_monitoring.monitoring_service_contract_address,
-            )
-        except InvalidSignature:
-            log.info("Ignore MR with invalid signature", monitor_request=request_monitoring)
-            return
-
         # Validate MR
         if monitor_request.chain_id != self.chain_id:
             log.debug("Bad chain_id", monitor_request=monitor_request, expected=self.chain_id)
