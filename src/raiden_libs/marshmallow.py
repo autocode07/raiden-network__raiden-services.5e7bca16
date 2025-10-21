@@ -17,10 +17,12 @@ class HexedBytes(marshmallow.fields.Field):
 class ChecksumAddress(marshmallow.fields.Field):
     """ Use `bytes` in the dataclass, serialize to checksum address"""
 
-    def _serialize(self, value: bytes, attr: Any, obj: Any, **kwargs: Any) -> str:
-        return to_checksum_address(value)
+    def _serialize(self, value: bytes, attr: Any, obj: Any, **kwargs: Any
+        ) ->str:
+        """TODO: Implement this function"""
+        pass
 
-    def _deserialize(self, value: str, attr: Any, data: Any, **kwargs: Any) -> bytes:
-        if not is_checksum_address(value):
-            raise marshmallow.ValidationError(f"Not a checksummed address: {value}")
-        return decode_hex(value)
+    def _deserialize(self, value: str, attr: Any, data: Any, **kwargs: Any
+        ) ->bytes:
+        """TODO: Implement this function"""
+        pass

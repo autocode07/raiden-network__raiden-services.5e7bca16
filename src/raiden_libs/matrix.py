@@ -249,18 +249,9 @@ class MatrixListener(gevent.Greenlet):
 
         return user
 
-    def _handle_matrix_sync(self, messages: MatrixSyncMessages) -> bool:
-        all_messages: List[Message] = list()
-        for room, room_messages in messages:
-            for text in room_messages:
-                all_messages.extend(self._handle_message(room, text))
-
-        log.debug("Incoming messages", messages=all_messages)
-
-        for message in all_messages:
-            self.message_received_callback(message)
-
-        return True
+    def _handle_matrix_sync(self, messages: MatrixSyncMessages) ->bool:
+        """TODO: Implement this function"""
+        pass
 
     def _handle_message(self, room: Room, message: MatrixMessage) -> List[SignedMessage]:
         """ Handle a single Matrix message.

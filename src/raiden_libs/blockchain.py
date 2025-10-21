@@ -45,22 +45,9 @@ from raiden_libs.states import BlockchainState
 log = structlog.get_logger(__name__)
 
 
-def create_event_topic_to_abi_dict() -> Dict[bytes, ABIEvent]:
-    contract_names = [
-        CONTRACT_TOKEN_NETWORK_REGISTRY,
-        CONTRACT_TOKEN_NETWORK,
-        CONTRACT_MONITORING_SERVICE,
-    ]
-
-    event_abis = {}
-    for contract_name in contract_names:
-        events = filter_by_type("event", CONTRACT_MANAGER.get_contract_abi(contract_name))
-
-        for event_abi in events:
-            event_topic = event_abi_to_log_topic(event_abi)  # type: ignore
-            event_abis[event_topic] = event_abi
-
-    return event_abis  # type: ignore
+def create_event_topic_to_abi_dict() ->Dict[bytes, ABIEvent]:
+    """TODO: Implement this function"""
+    pass
 
 
 EVENT_TOPIC_TO_ABI = create_event_topic_to_abi_dict()

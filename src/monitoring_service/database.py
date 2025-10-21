@@ -124,39 +124,10 @@ class SharedDatabase(BaseDatabase):
         )
         self.conn.execute(upsert_sql, values)
 
-    def get_channel(
-        self, token_network_address: TokenNetworkAddress, channel_id: ChannelID
-    ) -> Optional[Channel]:
-        row = self.conn.execute(
-            """
-                SELECT * FROM channel
-                WHERE identifier = ? AND token_network_address = ?
-            """,
-            [hex256(channel_id), to_checksum_address(token_network_address)],
-        ).fetchone()
-
-        if row is None:
-            return None
-        kwargs = {
-            key: val for key, val in zip(row.keys(), row) if not key.startswith("update_status")
-        }
-        kwargs["token_network_address"] = decode_hex(kwargs["token_network_address"])
-        kwargs["participant1"] = decode_hex(kwargs["participant1"])
-        kwargs["participant2"] = decode_hex(kwargs["participant2"])
-        if kwargs["monitor_tx_hash"] is not None:
-            kwargs["monitor_tx_hash"] = decode_hex(kwargs["monitor_tx_hash"])
-        if kwargs["claim_tx_hash"] is not None:
-            kwargs["claim_tx_hash"] = decode_hex(kwargs["claim_tx_hash"])
-
-        return Channel(
-            update_status=OnChainUpdateStatus(
-                update_sender_address=to_canonical_address(row["update_status_sender"]),
-                nonce=row["update_status_nonce"],
-            )
-            if row["update_status_nonce"] is not None
-            else None,
-            **kwargs,
-        )
+    def get_channel(self, token_network_address: TokenNetworkAddress,
+        channel_id: ChannelID) ->Optional[Channel]:
+        """TODO: Implement this function"""
+        pass
 
     def channel_count(self) -> int:
         return self.conn.execute("SELECT count(*) FROM channel").fetchone()[0]

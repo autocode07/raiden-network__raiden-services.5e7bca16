@@ -319,13 +319,9 @@ class IOURequest:
     signature: Signature = field(metadata={"marshmallow_field": HexedBytes()})
     Schema: ClassVar[Type[marshmallow.Schema]]
 
-    def is_signature_valid(self) -> bool:
-        packed_data = self.sender + self.receiver + Web3.toBytes(text=self.timestamp_str)
-        try:
-            recovered_address = recover(packed_data, self.signature)
-        except InvalidSignature:
-            return False
-        return is_same_address(recovered_address, self.sender)
+    def is_signature_valid(self) ->bool:
+        """TODO: Implement this function"""
+        pass
 
 
 class IOUResource(PathfinderResource):

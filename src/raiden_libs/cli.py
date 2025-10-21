@@ -81,7 +81,7 @@ def start_profiler(output_dir: Optional[str]) -> Optional[Any]:
     return SignalSampler(flame)
 
 
-def common_options(app_name: str) -> Callable:
+def common_options(app_name: str) ->Callable:
     """A decorator to be used with all service commands
 
     It will pass new args to the given func:
@@ -92,88 +92,8 @@ def common_options(app_name: str) -> Callable:
 
     The `app_name` will be used to determine the state_db location.
     """
-
-    def decorator(func: Callable) -> Callable:
-        for option in reversed(
-            [
-                click.option(
-                    "--keystore-file",
-                    required=True,
-                    type=click.Path(exists=True, dir_okay=False, readable=True),
-                    help="Path to a keystore file.",
-                ),
-                click.password_option(
-                    "--password",
-                    confirmation_prompt=False,
-                    help="Password to unlock the keystore file.",
-                ),
-                click.option(
-                    "--state-db",
-                    type=str,
-                    help="Path to SQLite3 db which stores the application state",
-                ),
-                click.option(
-                    "--log-level",
-                    default="INFO",
-                    type=click.Choice(["CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG"]),
-                    help="Print log messages of this level and more important ones",
-                ),
-                click.option(
-                    "--log-json/--no-log-json",
-                    default=False,
-                    help="Enable or disable logging in JSON format",
-                ),
-                click.option(
-                    "--flamegraph",
-                    help="Directory in which to save a stack profile to produce flame graphs.",
-                    type=click.Path(
-                        exists=False,
-                        dir_okay=True,
-                        file_okay=False,
-                        writable=True,
-                        resolve_path=True,
-                        allow_dash=False,
-                    ),
-                    default=None,
-                ),
-            ]
-        ):
-            func = option(func)
-
-        @wraps(func)
-        def call_with_common_options_initialized(**params: Any) -> Callable:
-            profiler = start_profiler(params.pop("flamegraph"))
-
-            params["private_key"] = _open_keystore(
-                params.pop("keystore_file"), params.pop("password")
-            )
-
-            # Don't print traceback on KeyboardInterrupt
-            gevent.get_hub().NOT_ERROR += (KeyboardInterrupt,)
-
-            try:
-                setup_logging(log_level=params.pop("log_level"), log_json=params.pop("log_json"))
-                if not params["state_db"]:
-                    # only RC has `chain_id`, MS and PFS have `web3` object
-                    chain_id = str(params.get("chain_id") or params["web3"].net.version)
-                    contracts_version = CONTRACTS_VERSION.replace(".", "_")
-                    filename = f"{app_name}-{chain_id}-{contracts_version}.db"
-                    data_dir = click.get_app_dir(app_name)
-                    params["state_db"] = os.path.join(data_dir, filename)
-
-                # Need to delete the `chain_id` key
-                if params.get("chain_id") is not None:
-                    del params["chain_id"]
-
-                return func(**params)
-            finally:
-                if profiler:
-                    profiler.stop()
-                structlog.reset_defaults()
-
-        return call_with_common_options_initialized
-
-    return decorator
+    """TODO: Implement this function"""
+    pass
 
 
 def blockchain_options(contracts: List[str]) -> Callable:

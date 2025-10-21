@@ -140,16 +140,9 @@ class BaseDatabase:
     def upsert(self, table_name: str, fields_by_colname: Dict[str, Any]) -> sqlite3.Cursor:
         return self.insert(table_name, fields_by_colname, keyword="INSERT OR REPLACE")
 
-    def get_blockchain_state(self) -> BlockchainState:
-        blockchain = self.conn.execute("SELECT * FROM blockchain").fetchone()
-        latest_committed_block = blockchain["latest_committed_block"]
-
-        return BlockchainState(
-            chain_id=blockchain["chain_id"],
-            token_network_registry_address=blockchain["token_network_registry_address"],
-            monitor_contract_address=blockchain["monitor_contract_address"],
-            latest_committed_block=latest_committed_block,
-        )
+    def get_blockchain_state(self) ->BlockchainState:
+        """TODO: Implement this function"""
+        pass
 
     def update_latest_committed_block(self, latest_committed_block: BlockNumber) -> None:
         self.conn.execute(

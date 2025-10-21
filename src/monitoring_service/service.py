@@ -62,7 +62,6 @@ def handle_event(event: Event, context: Context) -> None:
         latest_confirmed_block=context.latest_confirmed_block,
         latest_unconfirmed_block=context.get_latest_unconfirmed_block(),
     )
-    handler = HANDLERS.get(type(event))
 
     if handler:
         with sentry_sdk.push_scope() as sentry_scope:
